@@ -33,7 +33,7 @@ ge.map_system = function (width, height) {
 
 ge.map_system.prototype.getMap = function () {
     return this.map;
-}
+};
 
 /**
  * @todo load a json string as a map.
@@ -56,12 +56,11 @@ ge.map_system.prototype.generateRandomMap = function () {
     var that = this;
     $.getJSON('static/data/tileset.json', function(data) {
         var tile_set = data;
-        var tile = tile_set[Math.floor((Math.random() * tile_set.length))];
         var map = [];
         for(var i= 0; i < that.map.length; i++) {
             var row = [];
             for(var j= 0; j < that.map[i].length; j++) {
-                row.push(tile);
+                row.push(tile_set[Math.floor((Math.random() * tile_set.length))]);
             }
             map.push(row);
         }
@@ -75,5 +74,6 @@ ge.map_system.prototype.generateRandomMap = function () {
  */
 ge.map_system.prototype.setMapData = function(map) {
     this.map = map;
-    //TODO: Create a custom event firing. So it can be waited out.
+    var event = new CustomEvent("generated-map");
+    document.dispatchEvent(event);
 };

@@ -2,7 +2,7 @@
 <html>
 <head lang="en">
     <meta charset="UTF-8">
-    <title></title>
+    <title>Game Engine</title>
     <style>
         html, body {
             width:  100%;
@@ -11,22 +11,40 @@
             overflow: hidden;
         }
     </style>
+    <script src="static/libs/requirejs.min.js"></script>
+    <script src="static/libs/jquery-2.1.3.min.js"></script>
+    <script src="static/js/logger.js"></script>
+    <script src="static/js/tile.js"></script>
     <script src="static/js/map.js"></script>
 </head>
 <body>
     <canvas width="800" height="640" id="canvas"></canvas>
-<script>
-    var canvas;
-    var ge = ge || {};
-    function run() {
-        var x = document.getElementById('canvas');
-        canvas = x.getContext('2d');
-        canvas.canvas.width  = window.innerWidth;
-        canvas.canvas.height = window.innerHeight;
-    }
+    <script>
+        var canvas;
+        var ge = ge || {};
+        function run() {
+            var x = document.getElementById('canvas');
+            canvas = x.getContext('2d');
+            canvas.canvas.width  = window.innerWidth;
+            canvas.canvas.height = window.innerHeight;
+        }
 
-    window.addEventListener('load', run, false);
+        var map = new ge.map_system(10,10);
+        map.generateRandomMap();
+        document.addEventListener("generated-map", function(e) {
+            map = map.getMap();
+            for(var i=0; i < map.length;i++) {
+                for(var j=0; j < map[i].length;j++) {
+                    tile_image = new Image();
+                    tile_image.src = 'static/img/' + map[i][j]['graphic'];
+                    canvas.drawImage(tile_image, 64 * i, 64 * j);
+                }
+            }
+            console.log("generated map");
+        });
 
-</script>
+        window.addEventListener('load', run, false);
+
+    </script>
 </body>
 </html>

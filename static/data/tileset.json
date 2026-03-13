@@ -1,37 +1,44 @@
 [
-  [
-    "Grass",
-    true,
-    []
-  ],
-  [
-    "Rock",
-    false,
-    []
-  ],
-  [
-    "Sand",
-    true,
-    []
-  ],
-  [
-    "Water",
-    false,
-    []
-  ],
-  [
-    "Dirt",
-    true,
-    []
-  ],
-  [
-    "Forest",
-    false,
-    []
-  ],
-  [
-    "Flower",
-    true,
-    []
-  ]
+  {
+    "name": "Grass",
+    "passable": true,
+    "events": [],
+    "graphic": "grass.png"
+  },
+  {
+    "name": "Rock",
+    "passable": true,
+    "events": [],
+    "graphic": "rock.png"
+  },
+  {
+    "name": "Sand",
+    "passable": true,
+    "events": [],
+    "graphic": "sand.png"
+  },
+  {
+    "name": "Water",
+    "passable": true,
+    "events": [],
+    "graphic": "water.png"
+  },
+  {
+    "name": "Dirt",
+    "passable": true,
+    "events": [],
+    "graphic": "dirt.png"
+  },
+  {
+    "name": "Forest",
+    "passable": true,
+    "events": [],
+    "graphic": "forest.png"
+  },
+  {
+    "name": "Flower",
+    "passable": true,
+    "events": [],
+    "graphic": "flower.png"
+  }
 ]
